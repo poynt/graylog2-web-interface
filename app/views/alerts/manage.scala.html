@@ -100,9 +100,12 @@
                             <i class="fa fa-user"></i>&nbsp;@user
 
                             @if(isPermitted(STREAMS_EDIT, stream.getId)) {
-                                <a href="@routes.AlertsController.removeReceiverUser(stream.getId, user)" data-confirm="Really remove receiver?">
-                                    <i class="fa fa-remove"></i>
-                                </a>
+                                <form action="@routes.AlertsController.removeReceiverUser(stream.getId, user)" method="POST" style="display:inline;">
+                                    @helper.CSRF.formField
+                                    <button type="submit" class="btn-link" data-confirm="Really remove receiver?" style="background:none;border:none;padding:0;cursor:pointer;">
+                                        <i class="fa fa-remove"></i>
+                                    </button>
+                                </form>
                             }
                         </li>
                     }
@@ -113,9 +116,12 @@
                             @email
 
                             @if(isPermitted(STREAMS_EDIT, stream.getId)) {
-                                <a href="@routes.AlertsController.removeReceiverEmail(stream.getId, email)" data-confirm="Really remove receiver?">
-                                    <i class="fa fa-remove"></i>
-                                </a>
+                                <form action="@routes.AlertsController.removeReceiverEmail(stream.getId, email)" method="POST" style="display:inline;">
+                                    @helper.CSRF.formField
+                                    <button type="submit" class="btn-link" data-confirm="Really remove receiver?" style="background:none;border:none;padding:0;cursor:pointer;">
+                                        <i class="fa fa-remove"></i>
+                                    </button>
+                                </form>
                             }
                         </li>
                     }

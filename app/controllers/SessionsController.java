@@ -44,6 +44,12 @@ import static play.data.Form.form;
 public class SessionsController extends BaseController {
 	private static final Logger log = LoggerFactory.getLogger(SessionsController.class);
 
+    private static boolean isSafeDestination(String destination) {
+        return destination != null
+                && destination.startsWith("/")
+                && !destination.startsWith("//");
+    }
+
 	final static Form<LoginRequest> userForm = form(LoginRequest.class);
 
     private final ServerNodes serverNodes;
@@ -62,14 +68,14 @@ public class SessionsController extends BaseController {
         String loggedInUserName = authenticator.getUsername(ctx());
         if (loggedInUserName != null) {
             log.debug("User {} already authenticated, redirecting to /", loggedInUserName);
-            if (destination != null && !destination.isEmpty()) {
+            if (isSafeDestination(destination)) {
                 return redirect(destination);
             } else {
                 return redirect(routes.StartpageController.redirect());
             }
         }
         if (session("username") != null && !session("username").isEmpty()) {
-            if (destination != null && !destination.isEmpty()) {
+            if (isSafeDestination(destination)) {
                 return redirect(destination);
             } else {
                 return redirect(routes.StartpageController.redirect());
@@ -103,7 +109,7 @@ public class SessionsController extends BaseController {
 
             // if we were redirected from somewhere else because the session had expired, redirect back to that page
             // otherwise use the configured startpage (or skip it if that was requested)
-            if (r.destination != null && !r.destination.isEmpty()) {
+            if (isSafeDestination(r.destination)) {
                 return redirect(r.destination);
             }
             // upon redirect, the auth layer will load the user with the given session and log the user in.

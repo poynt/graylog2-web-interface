@@ -21,6 +21,7 @@ package lib.notifications;
 
 import org.graylog2.restclient.models.Notification;
 import org.graylog2.restclient.models.SystemJob;
+import play.twirl.api.HtmlFormat;
 
 import java.util.Collections;
 import java.util.Map;
@@ -54,13 +55,13 @@ public class OutputDisabledNotification implements NotificationType {
     @Override
     public String getDescription() {
         return String.format(DESCRIPTION,
-                notification.getDetail("outputId"),
-                notification.getDetail("streamTitle"),
-                notification.getDetail("streamId"),
-                notification.getDetail("faultPenaltySeconds"),
-                notification.getDetail("faultCount"),
-                notification.getNodeId(),
-                notification.getDetail("faultCountThreshold"));
+                HtmlFormat.escape(String.valueOf(notification.getDetail("outputId"))),
+                HtmlFormat.escape(String.valueOf(notification.getDetail("streamTitle"))),
+                HtmlFormat.escape(String.valueOf(notification.getDetail("streamId"))),
+                HtmlFormat.escape(String.valueOf(notification.getDetail("faultPenaltySeconds"))),
+                HtmlFormat.escape(String.valueOf(notification.getDetail("faultCount"))),
+                HtmlFormat.escape(notification.getNodeId()),
+                HtmlFormat.escape(String.valueOf(notification.getDetail("faultCountThreshold"))));
     }
 
     @Override

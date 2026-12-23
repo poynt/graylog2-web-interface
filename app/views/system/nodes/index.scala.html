@@ -81,18 +81,16 @@
 
                                         <ul class="dropdown-menu" role="menu">
                                             <li>
-                                                <a href="@routes.NodesController.overrideLbStatus(jvm.getNodeId, "alive")"
-                                                data-confirm="Really change load balancer status?"
-                                                    @if(nodes.get(jvm.getNodeId).lbAlive()) { class="selected" }>
-                                                    ALIVE
-                                                </a>
+                                                <form action="@routes.NodesController.overrideLbStatus(jvm.getNodeId, "alive")" method="POST" style="margin:0;">
+                                                    @helper.CSRF.formField
+                                                    <button type="submit" class="btn-link @if(nodes.get(jvm.getNodeId).lbAlive()){selected}" data-confirm="Really change load balancer status?" style="background:none;border:none;padding:4px 20px;cursor:pointer;width:100%;text-align:left;">ALIVE</button>
+                                                </form>
                                             </li>
                                             <li>
-                                                <a href="@routes.NodesController.overrideLbStatus(jvm.getNodeId, "dead")"
-                                                data-confirm="Really change load balancer status?"
-                                                    @if(!nodes.get(jvm.getNodeId).lbAlive()) { class="selected" }>
-                                                    DEAD
-                                                </a>
+                                                <form action="@routes.NodesController.overrideLbStatus(jvm.getNodeId, "dead")" method="POST" style="margin:0;">
+                                                    @helper.CSRF.formField
+                                                    <button type="submit" class="btn-link @if(!nodes.get(jvm.getNodeId).lbAlive()){selected}" data-confirm="Really change load balancer status?" style="background:none;border:none;padding:4px 20px;cursor:pointer;width:100%;text-align:left;">DEAD</button>
+                                                </form>
                                             </li>
                                         </ul>
                                     </li>
@@ -100,11 +98,10 @@
 
                                 @if(isPermitted(NODE_SHUTDOWN)) {
                                     <li>
-                                        <a href="@routes.NodesController.shutdown(jvm.getNodeId)"
-                                        data-super-confirm="Really shutdown node?"
-                                        data-super-confirm-word="SHUTDOWN">
-                                            Graceful shutdown
-                                        </a>
+                                        <form action="@routes.NodesController.shutdown(jvm.getNodeId)" method="POST" style="margin:0;">
+                                            @helper.CSRF.formField
+                                            <button type="submit" class="btn-link" data-super-confirm="Really shutdown node?" data-super-confirm-word="SHUTDOWN" style="background:none;border:none;padding:4px 20px;cursor:pointer;width:100%;text-align:left;">Graceful shutdown</button>
+                                        </form>
                                     </li>
                                 }
 
@@ -217,18 +214,16 @@
 
                                             <ul class="dropdown-menu" role="menu">
                                                 <li>
-                                                    <a href="@routes.RadiosController.overrideLbStatus(radio.getNodeId, "alive")"
-                                                    data-confirm="Really change load balancer status?"
-                                                        @if(radio.lbAlive()) { class="selected" }>
-                                                        ALIVE
-                                                    </a>
+                                                    <form action="@routes.RadiosController.overrideLbStatus(radio.getNodeId, "alive")" method="POST" style="margin:0;">
+                                                        @helper.CSRF.formField
+                                                        <button type="submit" class="btn-link @if(radio.lbAlive()){selected}" data-confirm="Really change load balancer status?" style="background:none;border:none;padding:4px 20px;cursor:pointer;width:100%;text-align:left;">ALIVE</button>
+                                                    </form>
                                                 </li>
                                                 <li>
-                                                    <a href="@routes.RadiosController.overrideLbStatus(radio.getNodeId, "dead")"
-                                                    data-confirm="Really change load balancer status?"
-                                                        @if(!radio.lbAlive()) { class="selected" }>
-                                                        DEAD
-                                                    </a>
+                                                    <form action="@routes.RadiosController.overrideLbStatus(radio.getNodeId, "dead")" method="POST" style="margin:0;">
+                                                        @helper.CSRF.formField
+                                                        <button type="submit" class="btn-link @if(!radio.lbAlive()){selected}" data-confirm="Really change load balancer status?" style="background:none;border:none;padding:4px 20px;cursor:pointer;width:100%;text-align:left;">DEAD</button>
+                                                    </form>
                                                 </li>
                                             </ul>
                                         </li>

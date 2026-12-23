@@ -33,7 +33,10 @@
             <div class="col-md-3" style="text-align: right;">
                 @if(isPermitted(STREAMS_EDIT, stream.getId)) {
                     <a href="#" class="btn btn-success edit-alert-condition">Edit condition</a>
-                    <a href="@routes.AlertsController.removeCondition(stream.getId, condition.getId)" class="btn btn-danger" data-confirm="Really delete alarm condition?">Delete condition</a>
+                    <form action="@routes.AlertsController.removeCondition(stream.getId, condition.getId)" method="POST" style="display:inline;">
+                        @helper.CSRF.formField
+                        <button type="submit" class="btn btn-danger" data-confirm="Really delete alarm condition?">Delete condition</button>
+                    </form>
                 }
             </div>
         </div>

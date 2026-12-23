@@ -50,7 +50,12 @@
                 </a>
                 <ul class="dropdown-menu dropdown-menu-right">
                     <li><a href="@routes.IndicesController.reCalculateRanges()" data-confirm="This will trigger a background system job. Go on?">Recalculate index ranges</a></li>
-                    <li><a href="@routes.IndicesController.cycleDeflector()" data-confirm="Really manually cycle deflector? Follow the documentation link on this page to learn more.">Manually cycle deflector</a></li>
+                    <li>
+                        <form action="@routes.IndicesController.cycleDeflector()" method="POST" style="display:inline;">
+                            @helper.CSRF.formField
+                            <button type="submit" class="btn-link" data-confirm="Really manually cycle deflector? Follow the documentation link on this page to learn more." style="background:none;border:none;padding:0;cursor:pointer;">Manually cycle deflector</button>
+                        </form>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -74,9 +79,12 @@
                         @for(index <- closedIndices.sorted) {
                             <li>
                                 @index
-                                <a href="@routes.IndicesController.reopenIndex(index)" data-confirm="Really reopen index @index? It might take a few seconds until it appears in the list." title="Reopen">
-                                    <i class="fa fa-retweet"></i>
-                                </a>
+                                <form action="@routes.IndicesController.reopenIndex(index)" method="POST" style="display:inline;">
+                                    @helper.CSRF.formField
+                                    <button type="submit" class="btn-link" data-confirm="Really reopen index @index? It might take a few seconds until it appears in the list." title="Reopen" style="background:none;border:none;padding:0;cursor:pointer;">
+                                        <i class="fa fa-retweet"></i>
+                                    </button>
+                                </form>
                             </li>
                         }
                     </ul>

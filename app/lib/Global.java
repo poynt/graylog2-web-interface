@@ -59,6 +59,7 @@ import play.Application;
 import play.Configuration;
 import play.GlobalSettings;
 import play.api.mvc.EssentialFilter;
+import play.filters.csrf.CSRFFilter;
 import play.libs.F;
 import play.mvc.Http;
 import play.mvc.Result;
@@ -137,7 +138,7 @@ public class Global extends GlobalSettings {
 
         // Dirty hack to disable the play2-graylog2 AccessLog if the plugin isn't there
         gelfAccessLog = app.configuration().getBoolean("graylog2.appender.send-access-log", false);
-        final boolean clientAcceptAnyCertificate = app.configuration().getBoolean("graylog2.client.accept-any-certificate", true);
+        final boolean clientAcceptAnyCertificate = app.configuration().getBoolean("graylog2.client.accept-any-certificate", false);
 
         final ObjectMapper objectMapper = Json.buildObjectMapper();
         Json.setObjectMapper(objectMapper);
@@ -198,6 +199,7 @@ public class Global extends GlobalSettings {
     @SuppressWarnings("unchecked")
     public <T extends EssentialFilter> Class<T>[] filters() {
         final List<Class<T>> filters = Lists.newArrayList();
+        filters.add((Class<T>) CSRFFilter.class);
         filters.add((Class<T>) NoCacheHeader.class);
 
         if (gelfAccessLog) {
